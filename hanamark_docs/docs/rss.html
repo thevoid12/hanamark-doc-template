@@ -148,7 +148,8 @@
     &quot;link&quot;: &quot;https://example.com&quot;,
     &quot;authorName&quot;: &quot;Your Name&quot;,
     &quot;authorEmailID&quot;: &quot;you@example.com&quot;,
-    &quot;rssOutputName&quot;: &quot;feed.xml&quot;
+    &quot;rssOutputName&quot;: &quot;feed.xml&quot;,
+    &quot;rssLimit&quot;: -1
   }
 }
 </code></pre>
@@ -200,6 +201,12 @@
 <td>Output filename (default: <code>feed.xml</code>)</td>
 <td>No</td>
 </tr>
+
+<tr>
+<td><code>rssLimit</code></td>
+<td>Max posts in feed. <code>-1</code> or omit = all posts; positive integer = latest N posts only</td>
+<td>No</td>
+</tr>
 </tbody>
 </table>
 
@@ -241,7 +248,8 @@ rss: true
     &quot;title&quot;: &quot;My Tech Blog&quot;,
     &quot;link&quot;: &quot;https://myblog.com&quot;,
     &quot;authorName&quot;: &quot;John Doe&quot;,
-    &quot;rssOutputName&quot;: &quot;feed.xml&quot;
+    &quot;rssOutputName&quot;: &quot;feed.xml&quot;,
+    &quot;rssLimit&quot;: 10
   }
 }
 </code></pre>
