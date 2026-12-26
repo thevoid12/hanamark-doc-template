@@ -33,7 +33,9 @@ Configuration is stored in `./configurables/config.json`.
     "authorName": "Your Name",
     "authorEmailID": "you@example.com",
     "rssOutputName": "feed.xml",
-    "rssLimit": -1
+    "rssLimit": -1,
+    "updateTitleFormat": "[updated: {{.Date}}] {{.Title}}",
+    "updateDateFormat": "2006-01-02"
   },
   "site": {
     "title": "My Awesome Blog",
@@ -43,6 +45,30 @@ Configuration is stored in `./configurables/config.json`.
   },
   "opengraph": {
     "enabled": true
+  },
+  "image": {
+    "enabled": true,
+    "outputFormat": "webp",
+    "backupOriginalFormat": true,
+    "quality": {
+      "webp": 82
+    },
+    "presets": {
+      "banner": {
+        "width": 1600,
+        "breakpoints": [480, 800, 1200, 1600],
+        "loading": "eager",
+        "fetchpriority": "high",
+        "sizes": "100vw"
+      },
+      "content": {
+        "width": 800,
+        "breakpoints": [400, 800],
+        "loading": "lazy",
+        "fetchpriority": "auto",
+        "sizes": "(max-width: 800px) 100vw, 800px"
+      }
+    }
   },
   "tags": true,
   "sortFilesByCreatedOn": true,
@@ -247,11 +273,29 @@ Override site defaults using frontmatter:
 ```yaml
 ---
 description: "Custom description for this page"
-ogImage: "/static/images/custom-og.png"
+ogImage: "../../assets/images/my-post/cover.png"
 ---
 ```
 
-See [Front Matter](front-matter.md) for all available fields
+`ogImage` can be a relative path (written like a markdown image, and optimized by Hanamark), a root path like `/static/images/custom-og.png`, or a full URL.
+
+See [Front Matter](/docs/front-matter.html) for all available fields
+
+## Image Optimization
+
+Controls automatic responsive image generation (resizing, WebP encoding, `<picture>` markup) for images referenced in Markdown.
+
+```json
+"image": {
+  "enabled": true,
+  "presets": {
+    "banner": { "width": 1600, "loading": "eager", "fetchpriority": "high" },
+    "content": { "width": 800, "loading": "lazy", "fetchpriority": "auto" }
+  }
+}
+```
+
+See [Image Optimization](/docs/image-optimization.html) for the full config reference, preset behavior, and per-image `?w=`, `?h=`, `?preset=`, `?fetchpriority=` directives.
 
 ## Logger
 
